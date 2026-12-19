@@ -2,13 +2,18 @@
 Pawn Bar Relations shows the selected pawn's opinion of each colonist directly on the RimWorld colonist bar.
 
 ## :spiral_notepad: Implementation Details
-When exactly one humanlike pawn is selected, each other living colonist's portrait on the colonist bar gets a small opinion label at the top.
+When exactly one humanlike pawn is selected, each other living colonist's portrait on the colonist bar gets a small opinion label at the top, with the relationship to that colonist underneath.
 
 ### Opinion Label
 - **Value** : The selected pawn's opinion of that colonist, as shown on the Social tab (e.g. `+25`, `-12`)
 - **Green** : Positive opinion
 - **Red** : Negative opinion
 - **Grey** : Neutral (`0`)
+
+### Relationship Label
+- **Family / Romance** : The most important relation, gender-specific (e.g. `Wife`, `Brother`, `Ex-lover`)
+- **Friend / Rival** : Shown when there is no family or romantic relation and the opinion crosses the game's friend/rival threshold
+- **None** : No second line when neither applies
 
 With no pawns or multiple pawns selected, the colonist bar uses default behavior. The selected pawn's own portrait is not labeled.
 
