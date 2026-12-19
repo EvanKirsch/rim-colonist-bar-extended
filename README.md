@@ -1,4 +1,6 @@
 # :busts_in_silhouette: Pawn Bar Relations
+![Pawn Bar Relations preview](About/Preview.png)
+
 Pawn Bar Relations shows the selected pawn's opinion of each colonist directly on the RimWorld colonist bar.
 
 ## :spiral_notepad: Implementation Details
