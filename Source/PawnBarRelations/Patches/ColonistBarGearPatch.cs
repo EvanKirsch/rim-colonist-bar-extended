@@ -8,7 +8,8 @@ using Verse;
 
 namespace PawnBarRelations.Patches
 {
-    // Small gear button just right of the colonist bar; clicking it opens a menu with one checkbox row per option.
+    // Small gear button just right of the colonist bar; clicking it opens a menu with one checkbox row per option,
+    // followed by vanilla's colonist bar settings.
     [HarmonyPatch(typeof(ColonistBar), "ColonistBarOnGUI")]
     public static class ColonistBarGearPatch
     {
@@ -52,6 +53,7 @@ namespace PawnBarRelations.Patches
                 menu.Add(new FloatMenuOption(option.Label, () => PawnBarRelationsMod.Toggle(option),
                     enabled ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex, Color.white));
             }
+            menu.AddRange(NativeBarSettings.MenuRows());
             return menu;
         }
     }
