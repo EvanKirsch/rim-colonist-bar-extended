@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -5,12 +6,74 @@ using Verse;
 
 namespace PawnBarRelations
 {
+    public class PawnBarRelationsSettings : ModSettings
+    {
+        public bool showRelations = true;
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref showRelations, "showRelations", true);
+        }
+    }
+
     public class PawnBarRelationsMod : Mod
     {
+        public static PawnBarRelationsMod Instance;
+        public static PawnBarRelationsSettings Settings;
+
         public PawnBarRelationsMod(ModContentPack content) : base(content)
         {
+            Instance = this;
+            Settings = GetSettings<PawnBarRelationsSettings>();
             new Harmony("evankirsch.pawnbarrelations").PatchAll(typeof(PawnBarRelationsMod).Assembly);
             Log.Message("[Pawn Bar Relations] Patches applied.");
+        }
+
+        public static void SetShowRelations(bool value)
+        {
+            Settings.showRelations = value;
+            Instance.WriteSettings();
+        }
+    }
+
+    // Small gear button just right of the colonist bar; clicking it opens a menu to show/hide the relations display.
+    [HarmonyPatch(typeof(ColonistBar), "ColonistBarOnGUI")]
+    public static class ColonistBar_ColonistBarOnGUI_Patch
+    {
+        private const float Gap = 4f;
+
+        // ColonistBar.Visible is non-public.
+        private static readonly System.Func<ColonistBar, bool> IsVisible =
+            AccessTools.MethodDelegate<System.Func<ColonistBar, bool>>(
+                AccessTools.PropertyGetter(typeof(ColonistBar), "Visible"));
+
+        public static void Postfix(ColonistBar __instance)
+        {
+            if (!IsVisible(__instance)) return;
+            var locs = __instance.DrawLocs;
+            if (locs == null || locs.Count == 0) return;
+
+            // Rightmost portrait (the bar can wrap into several rows).
+            Vector2 right = locs[0];
+            for (int i = 1; i < locs.Count; i++)
+            {
+                if (locs[i].x > right.x) right = locs[i];
+            }
+
+            Vector2 size = __instance.Size;
+            float gear = Mathf.Clamp(size.y * 0.4f, 14f, 24f);
+            Rect rect = new Rect(right.x + size.x + Gap, right.y, gear, gear);
+
+            bool show = PawnBarRelationsMod.Settings.showRelations;
+            TooltipHandler.TipRegion(rect, "Pawn Bar Relations: " + (show ? "shown" : "hidden"));
+            if (Widgets.ButtonImage(rect, TexButton.OpenInspectSettings))
+            {
+                Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+                {
+                    new FloatMenuOption(show ? "Hide relations display" : "Show relations display",
+                        () => PawnBarRelationsMod.SetShowRelations(!show))
+                }));
+            }
         }
     }
 
@@ -28,6 +91,7 @@ namespace PawnBarRelations
 
         public static void Postfix(Rect rect, Pawn colonist)
         {
+            if (!PawnBarRelationsMod.Settings.showRelations) return;
             if (Find.Selector.NumSelected != 1) return;
             if (!(Find.Selector.SingleSelectedThing is Pawn selected)) return;
             if (selected == colonist || colonist.Dead) return;
