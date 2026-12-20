@@ -57,8 +57,6 @@ namespace PawnBarRelations.Options
         {
             PawnRelationDef relation = selected.GetMostImportantRelation(other);
             if (relation != null) return relation.GetGenderSpecificLabelCap(other);
-            if (opinion >= Pawn_RelationsTracker.FriendOpinionThreshold) return "Friend".Translate();
-            if (opinion <= Pawn_RelationsTracker.RivalOpinionThreshold) return "Rival".Translate();
             return null;
         }
 
