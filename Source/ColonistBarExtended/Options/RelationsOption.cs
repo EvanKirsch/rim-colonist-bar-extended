@@ -17,7 +17,7 @@ namespace ColonistBarExtended.Options
 
         public string Key => "relations";
         public string Label => "Relations";
-        public bool EnabledByDefault => true;
+        public bool EnabledByDefault => false;
 
         public void DrawOnColonist(Rect rect, Pawn colonist)
         {

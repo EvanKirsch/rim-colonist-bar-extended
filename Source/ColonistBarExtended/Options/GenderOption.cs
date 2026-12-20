@@ -13,7 +13,7 @@ namespace ColonistBarExtended.Options
 
         public string Key => "gender";
         public string Label => "Gender";
-        public bool EnabledByDefault => false;
+        public bool EnabledByDefault => true;
 
         public void DrawOnColonist(Rect rect, Pawn colonist)
         {
