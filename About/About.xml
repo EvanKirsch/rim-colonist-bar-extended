@@ -17,5 +17,16 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description></description>
+  <description>Adds extra information to the colonist bar, with a small gear button right of the bar to toggle each feature.
+
+Relations (on by default)
+Select one colonist and every other portrait shows that colonist's opinion of them: green when positive, red when negative, grey at 0. Family and romantic relations (e.g. Wife, Brother, Ex-lover) appear on a second line.
+
+Gender (off by default)
+A small gender icon in the top-right corner of each portrait.
+
+Vanilla settings
+The gear menu also holds the game's own colonist bar settings (mood display, weapons under portraits). They stay in sync with Options > Interface.
+
+Requires Harmony. Load it before this mod.</description>
 </ModMetaData>
