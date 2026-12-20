@@ -33,11 +33,11 @@ namespace PawnBarRelations.Patches
             }
 
             Vector2 size = __instance.Size;
-            float gear = Mathf.Clamp(size.y * 0.4f, 14f, 24f);
+            float gear = Mathf.Clamp(size.y * 0.2f, 12f, 12f);
             Rect rect = new Rect(right.x + size.x + Gap, right.y, gear, gear);
 
             TooltipHandler.TipRegion(rect, "Pawn Bar Relations options");
-            if (Widgets.ButtonImage(rect, TexButton.OpenInspectSettings))
+            if (Widgets.ButtonImage(rect, GearIcon.Tex, new Color(1f, 1f, 1f, 0.35f), GenUI.MouseoverColor))
             {
                 Find.WindowStack.Add(new FloatMenu(BuildMenu()));
             }
