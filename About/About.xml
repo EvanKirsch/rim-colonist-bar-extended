@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Pawn Bar Relations</name>
+  <name>Colonist Bar Extended</name>
   <author>Evan Kirsch</author>
-  <packageId>evankirsch.pawnbarrelations</packageId>
+  <packageId>evankirsch.colonistbarextended</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -17,5 +17,5 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Hello world.</description>
+  <description></description>
 </ModMetaData>

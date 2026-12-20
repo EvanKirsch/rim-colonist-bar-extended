@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Options
+namespace ColonistBarExtended.Options
 {
     // Rows for vanilla's colonist bar settings (Options > Interface), shown in the gear menu after our own options.
     // They read and write the game's Prefs directly, so changes here and in vanilla's Options window stay in sync.

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Options
+namespace ColonistBarExtended.Options
 {
     // Draws a small gender icon (vanilla's character-card icon) in the top-right corner of each portrait.
     // Kept small and in the corner so it stays clear of the pawn's face and the centered relation labels.

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Options
+namespace ColonistBarExtended.Options
 {
     /// <summary>
     /// A toggleable feature drawn on colonist bar portraits (one Strategy per option).

@@ -2,7 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Options
+namespace ColonistBarExtended.Options
 {
     // Draws the selected pawn's opinion of each colonist on that colonist's portrait,
     // plus the relationship label (e.g. "Wife", "Friend") on a second line when there is one.

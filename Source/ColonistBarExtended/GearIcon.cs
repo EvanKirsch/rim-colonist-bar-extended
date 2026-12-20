@@ -1,7 +1,7 @@
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations
+namespace ColonistBarExtended
 {
     // Procedurally drawn cog for the colonist-bar options button (crisper at 14-24px than the stock inspect-settings icon).
     // White with alpha so Widgets.ButtonImage can tint it on hover.
@@ -38,7 +38,7 @@ namespace PawnBarRelations
 
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
             {
-                name = "PawnBarRelations_Gear",
+                name = "ColonistBarExtended_Gear",
                 filterMode = FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp
             };

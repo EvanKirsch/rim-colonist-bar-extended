@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace PawnBarRelations.Options
+namespace ColonistBarExtended.Options
 {
     // Registry of every IPawnBarOption in this assembly, discovered by reflection so adding an option is just adding a class.
     public static class PawnBarOptions

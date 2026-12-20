@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using PawnBarRelations.Options;
+using ColonistBarExtended.Options;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Patches
+namespace ColonistBarExtended.Patches
 {
     // Small gear button just right of the colonist bar; clicking it opens a menu with one checkbox row per option,
     // followed by vanilla's colonist bar settings.
@@ -37,7 +37,7 @@ namespace PawnBarRelations.Patches
             float gear = Mathf.Clamp(size.y * 0.2f, 12f, 12f);
             Rect rect = new Rect(right.x + size.x + Gap, right.y, gear, gear);
 
-            TooltipHandler.TipRegion(rect, "Pawn Bar Relations options");
+            TooltipHandler.TipRegion(rect, "Colonist Bar Extended options");
             if (Widgets.ButtonImage(rect, GearIcon.Tex, new Color(1f, 1f, 1f, 0.35f), GenUI.MouseoverColor))
             {
                 Find.WindowStack.Add(new FloatMenu(BuildMenu()));
@@ -49,8 +49,8 @@ namespace PawnBarRelations.Patches
             var menu = new List<FloatMenuOption>();
             foreach (IPawnBarOption option in PawnBarOptions.All)
             {
-                bool enabled = PawnBarRelationsMod.Settings.IsEnabled(option);
-                menu.Add(new FloatMenuOption(option.Label, () => PawnBarRelationsMod.Toggle(option),
+                bool enabled = ColonistBarExtendedMod.Settings.IsEnabled(option);
+                menu.Add(new FloatMenuOption(option.Label, () => ColonistBarExtendedMod.Toggle(option),
                     enabled ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex, Color.white));
             }
             menu.AddRange(NativeBarSettings.MenuRows());

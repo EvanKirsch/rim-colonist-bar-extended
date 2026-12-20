@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using PawnBarRelations.Options;
+using ColonistBarExtended.Options;
 using Verse;
 
-namespace PawnBarRelations
+namespace ColonistBarExtended
 {
     // Saved on/off state for every pawn bar option, keyed by IPawnBarOption.Key.
     // Options without a saved state fall back to IPawnBarOption.EnabledByDefault.
-    public class PawnBarRelationsSettings : ModSettings
+    public class ColonistBarExtendedSettings : ModSettings
     {
         private Dictionary<string, bool> optionStates = new Dictionary<string, bool>();
 

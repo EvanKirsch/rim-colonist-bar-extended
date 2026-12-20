@@ -1,10 +1,10 @@
 using HarmonyLib;
-using PawnBarRelations.Options;
+using ColonistBarExtended.Options;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace PawnBarRelations.Patches
+namespace ColonistBarExtended.Patches
 {
     // Lets every enabled option draw on each colonist portrait, after vanilla drawing.
     [HarmonyPatch(typeof(ColonistBarColonistDrawer), "DrawColonist")]
@@ -14,7 +14,7 @@ namespace PawnBarRelations.Patches
         {
             foreach (IPawnBarOption option in PawnBarOptions.All)
             {
-                if (PawnBarRelationsMod.Settings.IsEnabled(option)) option.DrawOnColonist(rect, colonist);
+                if (ColonistBarExtendedMod.Settings.IsEnabled(option)) option.DrawOnColonist(rect, colonist);
             }
         }
     }
